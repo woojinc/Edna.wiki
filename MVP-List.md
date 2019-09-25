@@ -30,5 +30,7 @@ Edna, an Asana clone, is a project managing and collaborating platform that empo
 * Show their statistics (completion, on-time, etc.)
 
 ### 7. Production README (0.5 days)
-Bonus: Calendar
-Bonus: Comments on tasks
+
+### 8. Bonus: Calendar
+
+### 9. Bonus: Comments on tasks

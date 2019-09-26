@@ -1,7 +1,9 @@
 ```
 {
-  entitites: {
+  entities: {
     users: {
+    },
+    teams: {
     },
     projects: {
     },

@@ -28,7 +28,7 @@
   ui: {
   },
   errors: {
-    singupForm: []
+    signupForm: []
     login: [],
     projectForm: [],
     taskFrom: [],

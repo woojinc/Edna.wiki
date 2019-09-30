@@ -1,6 +1,9 @@
 ```js
 {
   entities: {
+    workspaces: {
+
+    },
     projects: {
       1: {
         id: 1,

@@ -3,7 +3,7 @@
 
 | column name     | data type | details                   |
 |-----------------|-----------|---------------------------|
-| id              | integer   | not null, primary key     |
+| id              | integer   | not null, primary_key     |
 | email           | string    | not null, indexed, unique |
 | last_name       | string    | not null, indexed         |
 | first_name      | string    | not null, indexed         |
@@ -22,7 +22,7 @@
 ## `projects`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
+| id          | integer   | not null, primary_key          |
 | title       | string    | not null                       |
 | description | string    | not null                       |
 | team_id     | string    | not null, indexed, foreign_key |
@@ -37,17 +37,41 @@
 ## `workspaces`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
+| id          | integer   | not null, primary_key |
 | name        | string    | not null              |
 | description | text      |                       |
 | created_at  | datetime  | not null              |
 | updated_at  | datetime  | not null              |
 
 
-## `tasks`
+## `users_workspaces`
+| column name     | data type | details                        |
+|-----------------|-----------|--------------------------------|
+| id              | integer   | not null, primary key          |
+| workspace_id    | integer   | not null, indexed, foreign key |
+| user_id         | integer   | not null, indexed, foreign key |
+| membership_type | string    | not null                       |
+| created_at      | datetime  | not null                       |
+| updated_at      | datetime  | not null                       |
+* indexed on `workspace_id`
+* indexed on `user_id, uniqueness: { scope: :workspace_id, message: "already a member" }`
+* `workspace_id` references `workspace`
+* `user_id` references `users`
+* `membership_type, inclusion: { in: %w(member limited_access_member), message: "%{value} is not a valid member type"}`
+
+## `projects_workspaces`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
+| project_id  | integer   | not null, indexed, foreign key |
+| user_id     | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+
+## `tasks`
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary_key          |
 | name        | string    | not null                       |
 | description | text      |                                |
 | completed   | boolean   | not null                       |

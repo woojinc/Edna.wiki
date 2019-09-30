@@ -20,18 +20,19 @@
 * indexed on `session_token, unique: true`
 
 ## `projects`
-| column name | data type | details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary_key          |
-| title       | string    | not null                       |
-| description | string    | not null                       |
-| team_id     | string    | not null, indexed, foreign_key |
-| author_id   | string    | not null, indexed, foreign_key |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
-* indexed on `team_id`
+| column_name    | data_type | details                        |
+|----------------|-----------|--------------------------------|
+| id             | integer   | not null, primary_key          |
+| title          | string    | not null                       |
+| description    | string    | not null                       |
+| public_project | boolean   | not null, default(true)        |
+| workspace_id   | string    | not null, indexed, foreign_key |
+| author_id      | string    | not null, indexed, foreign_key |
+| created_at     | datetime  | not null                       |
+| updated_at     | datetime  | not null                       |
+* indexed on `workspace_id`
 * indexed on `author_id`
-* `team_id` references `teams`
+* `workspace_id` references `workspaces`
 * `author_id` references `users`
 
 ## `workspaces`

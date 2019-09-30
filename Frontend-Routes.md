@@ -34,7 +34,7 @@ The following routes, defined in `App`, will render components between `SideBar`
           * `TaskIndexItem`
 * `/workspaces/:workspace_id/projects/:project_id/edit`
   * `ProjectForm`
-* `/workspaces/:workspace_id/projects/:project_id/tasks/:tasks_id`
+* `/workspaces/:workspace_id/projects/:project_id/tasks/:task_id`
   * `TaskShow`
-* `/workspaces/:workspace_id/projects/:project_id/tasks/:tasks_id/edit`
+* `/workspaces/:workspace_id/projects/:project_id/tasks/:task_id/edit`
   * `TaskForm`

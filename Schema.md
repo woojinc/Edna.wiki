@@ -56,7 +56,7 @@
 | updated_at      | datetime  | not null                       |
 * indexed on `workspace_id`
 * indexed on `user_id, uniqueness: { scope: :workspace_id, message: "already a member" }`
-* `workspace_id` references `workspace`
+* `workspace_id` references `workspaces`
 * `user_id` references `users`
 * `membership_type, inclusion: { in: %w(member limited_access_member), message: "%{value} is not a valid member type"}`
 
@@ -68,6 +68,10 @@
 | user_id     | integer   | not null, indexed, foreign_key |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
+* indexed on `project_id`
+* indexed on `user_id, uniqueness: { scope: :project_id, message: "already a member" }`
+* `project_id` references `projects`
+* `user_id` references `users`
 
 ## `sections`
 | column_name     | data_type | details                        |

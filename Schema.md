@@ -34,7 +34,7 @@
 * `team_id` references `teams`
 * `author_id` references `users`
 
-## `teams`
+## `workspaces`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |

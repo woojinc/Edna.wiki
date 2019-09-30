@@ -1,7 +1,7 @@
 # Database Schema
 ## `users`
 
-| column name     | data type | details                   |
+| column_name     | data_type | details                   |
 |-----------------|-----------|---------------------------|
 | id              | integer   | not null, primary_key     |
 | email           | string    | not null, indexed, unique |
@@ -36,7 +36,7 @@
 * `author_id` references `users`
 
 ## `workspaces`
-| column name | data type | details               |
+| column_name | data_type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary_key |
 | name        | string    | not null              |
@@ -46,11 +46,11 @@
 
 
 ## `users_workspaces`
-| column name     | data type | details                        |
+| column_name     | data_type | details                        |
 |-----------------|-----------|--------------------------------|
 | id              | integer   | not null, primary key          |
-| workspace_id    | integer   | not null, indexed, foreign key |
-| user_id         | integer   | not null, indexed, foreign key |
+| workspace_id    | integer   | not null, indexed, foreign_key |
+| user_id         | integer   | not null, indexed, foreign_key |
 | membership_type | string    | not null                       |
 | created_at      | datetime  | not null                       |
 | updated_at      | datetime  | not null                       |
@@ -61,16 +61,26 @@
 * `membership_type, inclusion: { in: %w(member limited_access_member), message: "%{value} is not a valid member type"}`
 
 ## `projects_workspaces`
-| column name | data type | details                        |
+| column_name | data_type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
-| project_id  | integer   | not null, indexed, foreign key |
-| user_id     | integer   | not null, indexed, foreign key |
+| project_id  | integer   | not null, indexed, foreign_key |
+| user_id     | integer   | not null, indexed, foreign_key |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
 
 ## `sections`
-
+| column_name     | data_type | details                        |
+|-----------------|-----------|--------------------------------|
+| id              | integer   | not null, primary_key          |
+| project_id      | integer   | not null, indexed, foreign_key |
+| prev_section_id | integer   | foreign_key                    |
+| next_section_id | integer   | foreign_key                    |
+| created_at      | datetime  | not null                       |
+| updated_at      | datetime  | not null                       |
+* indexed on `project_id`
+* `project_id` references `projects`
+* `prev_section_id` and `next_section_id` references `sections`
 
 
 ## `tasks`

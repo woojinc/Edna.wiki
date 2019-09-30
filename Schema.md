@@ -69,8 +69,12 @@
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
 
+## `sections`
+
+
+
 ## `tasks`
-| column name  | data type | details                        |
+| column_name  | data_type | details                        |
 |--------------|-----------|--------------------------------|
 | id           | integer   | not null, primary_key          |
 | name         | string    | not null                       |
@@ -82,6 +86,8 @@
 | assignee_id  | integer   | foreign_key                    |
 | author_id    | integer   | not null, indexed, foreign_key |
 | section_id   | integer   | not null, indexed, foreign_key |
+| prev_task_id | integer   | foreign_key                    |
+| next_task_id | integer   | foreign_key                    |
 | workspace_id | integer   | not null, indexed, foreign_key |
 | created_at   | datetime  | not null                       |
 | updated_at   | datetime  | not null                       |
@@ -92,3 +98,4 @@
 * `author_id` references `users`
 * `section_id` references `sections`
 * `workspace_id` references `workspaces`
+* `prev_task_id` and `next_task_id` references `tasks`

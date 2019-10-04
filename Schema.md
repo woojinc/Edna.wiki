@@ -61,15 +61,15 @@
 * `membership_type, inclusion: { in: %w(member limited_access_member), message: "%{value} is not a valid member type"}`
 
 ## `projects_workspaces`
-| column_name | data_type | details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
-| project_id  | integer   | not null, indexed, foreign_key |
-| user_id     | integer   | not null, indexed, foreign_key |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
+| column_name  | data_type | details                        |
+|--------------|-----------|--------------------------------|
+| id           | integer   | not null, primary key          |
+| project_id   | integer   | not null, indexed, foreign_key |
+| workspace_id | integer   | not null, indexed, foreign_key |
+| created_at   | datetime  | not null                       |
+| updated_at   | datetime  | not null                       |
 * indexed on `project_id`
-* indexed on `user_id, uniqueness: { scope: :project_id, message: "already a member" }`
+* indexed on `workspace_id, uniqueness: { scope: :project_id, message: "already belongs to a workspace" }`
 * `project_id` references `projects`
 * `user_id` references `users`
 

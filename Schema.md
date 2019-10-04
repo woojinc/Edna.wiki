@@ -26,8 +26,8 @@
 | title          | string    | not null                       |
 | description    | string    | not null                       |
 | public_project | boolean   | not null, default(true)        |
-| workspace_id   | string    | not null, indexed, foreign_key |
-| author_id      | string    | not null, indexed, foreign_key |
+| workspace_id   | integer   | not null, indexed, foreign_key |
+| author_id      | integer   | not null, indexed, foreign_key |
 | created_at     | datetime  | not null                       |
 | updated_at     | datetime  | not null                       |
 * indexed on `workspace_id`

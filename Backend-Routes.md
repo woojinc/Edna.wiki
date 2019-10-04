@@ -10,7 +10,7 @@
 * `POST /api/session` - login
 * `DELETE /api/session` - logout
 ### `workspaces`
-* `GET /api/workspaces - returns all workspace for current user
+* `GET /api/workspaces` - returns all workspace for current user
 * `GET /api/workspaces/:id` - returns a workspace
 * `POST /api/workspaces` - creates a workspace
 * `PATCH /api/workspaces/:id` - edits a workspace
@@ -20,6 +20,7 @@
 * `DELETE /api/workspaces/:workspace_id/users/:id` - deletes a user from the matching workspace `:workspace_id`
 ### `projects`
 * `GET /api/projects/:id` - returns a project
+* `POST /api/projects` - creates a project
 * `PATCH /api/projects/:id` - edits a project
 * `DELETE /api/projects/:id` - deletes a project
 * `GET /api/workspaces/:workspace_id/projects` - returns a project with matching workspace `:id`

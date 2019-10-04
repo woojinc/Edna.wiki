@@ -71,7 +71,7 @@
 * indexed on `project_id`
 * indexed on `workspace_id, uniqueness: { scope: :project_id, message: "already belongs to a workspace" }`
 * `project_id` references `projects`
-* `user_id` references `users`
+* `workspace_id` references `workspace`
 
 ## `sections`
 | column_name     | data_type | details                        |

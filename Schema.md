@@ -102,14 +102,13 @@
 | section_id   | integer   | not null, indexed, foreign_key |
 | prev_task_id | integer   | foreign_key                    |
 | next_task_id | integer   | foreign_key                    |
-| workspace_id | integer   | not null, indexed, foreign_key |
+| project_id   | integer   | not null, indexed, foreign_key |
 | created_at   | datetime  | not null                       |
 | updated_at   | datetime  | not null                       |
 * indexed on `author_id`
 * indexed on `project_id`
-* indexed on `workspace_id`
 * `assignee_id` references `users`
 * `author_id` references `users`
 * `section_id` references `sections`
-* `workspace_id` references `workspaces`
+* `project_id` references `projects`
 * `prev_task_id` and `next_task_id` references `tasks`
